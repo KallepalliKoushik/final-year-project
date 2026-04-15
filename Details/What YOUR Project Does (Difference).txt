@@ -1,0 +1,9 @@
+What YOUR Project Does (Difference)
+Base Paper	Your Project (GA-SLMP)
+Blockchain-based	Web-based (Django)
+Focus on ledger	Focus on Government Authorization
+No role hierarchy	Admin, Courier, Govt, Delivery Boy
+No fraud logic	AI Risk Scoring (weight, value, address)
+No auto assignment	Auto Delivery Boy Assignment
+Conceptual	Fully implemented system
+Blockchain Enabled Approach for Secure and Transparent Courier Tracking

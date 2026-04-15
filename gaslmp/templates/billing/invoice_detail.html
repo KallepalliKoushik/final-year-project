@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Invoice</h3>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+  <a class="btn btn-secondary" href="{% url 'billing:list' %}">Back</a>
+{% else %}
+
+  <table class="table table-bordered w-50">
+    <tr>
+      <th>Tracking</th>
+      <td>{{ invoice.shipment.tracking_number }}</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>{{ invoice.shipment.get_status_display }}</td>
+    </tr>
+    <tr>
+      <th>Sender</th>
+      <td>{{ invoice.shipment.sender_name }}</td>
+    </tr>
+    <tr>
+      <th>Receiver</th>
+      <td>{{ invoice.shipment.receiver_name }}</td>
+    </tr>
+    <tr>
+      <th>Weight (kg)</th>
+      <td>{{ invoice.shipment.weight_kg }}</td>
+    </tr>
+    <tr>
+      <th>Base Amount</th>
+      <td>{{ invoice.base_amount }}</td>
+    </tr>
+    <tr>
+      <th>GST Amount</th>
+      <td>{{ invoice.gst_amount }}</td>
+    </tr>
+    <tr>
+      <th>Total Amount</th>
+      <td><strong>{{ invoice.total_amount }}</strong></td>
+    </tr>
+    <tr>
+      <th>Generated At</th>
+      <td>{{ invoice.generated_at }}</td>
+    </tr>
+    <tr>
+      <th>PDF</th>
+      <td>
+        <a class="btn btn-success"
+   href="{% url 'billing:invoice_pdf' invoice.shipment.tracking_number %}">
+   ⬇ Download PDF
+    </a></td>
+    </tr>
+
+  </table>
+
+  <a class="btn btn-secondary" href="{% url 'shipments:dashboard' %}">
+    Back to Dashboard
+  </a>
+
+{% endif %}
+{% endblock %}
